@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار مهارات البحث الإجرائي | د. خالد مطهر العدواني</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --primary-hover: #1e40af;
+            --accent-color: #d97706;
+            --accent-light: #fef3c7;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --correct-color: #10b981;
+            --correct-bg: #ecfdf5;
+            --wrong-color: #ef4444;
+            --wrong-bg: #fef2f2;
+            --border-radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 900px;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        .app-header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+            color: #ffffff;
+            padding: 30px 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        .app-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #d97706, #f59e0b, #d97706);
+        }
+
+        .badge-tag {
+            display: inline-block;
+            background: rgba(217, 119, 6, 0.2);
+            color: #fbbf24;
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .app-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .app-subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .author-info {
+            margin-top: 15px;
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .author-info i {
+            color: #f59e0b;
+        }
+
+        .screen {
+            padding: 30px;
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .welcome-card {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        .welcome-icon {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .instructions {
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: right;
+            margin: 20px 0;
+            border-right: 4px solid var(--primary-color);
+        }
+
+        .instructions ul {
+            list-style: none;
+            padding-right: 0;
+        }
+
+        .instructions li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-group {
+            margin: 25px 0;
+            text-align: right;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.15);
+        }
+
+        .test-progress-bar {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            transition: width 0.3s ease;
+        }
+
+        .quiz-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .question-palette {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 25px;
+            justify-content: center;
+        }
+
+        .palette-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .palette-btn.active {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+            color: #fff;
+        }
+
+        .palette-btn.answered {
+            background: #e0e7ff;
+            color: var(--primary-color);
+            border-color: #a5b4fc;
+        }
+
+        .question-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-card {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            background: #fff;
+            position: relative;
+        }
+
+        .option-card:hover {
+            border-color: #cbd5e1;
+            background: #f8fafc;
+        }
+
+        .option-card.selected {
+            border-color: var(--primary-color);
+            background: #eff6ff;
+        }
+
+        .option-prefix {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-left: 15px;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .option-card.selected .option-prefix {
+            background: var(--primary-color);
+            color: #fff;
+        }
+
+        .option-text {
+            font-size: 1.05rem;
+            font-weight: 500;
+            flex-grow: 1;
+        }
+
+        .quiz-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e1;
+        }
+
+        .btn-success {
+            background: var(--correct-color);
+            color: #fff;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .result-card {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .score-badge {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), #3b82f6);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            box-shadow: 0 10px 20px rgba(30, 58, 138, 0.2);
+        }
+
+        .score-number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .score-total {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 4px;
+        }
+
+        .result-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .result-msg {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .review-section {
+            margin-top: 35px;
+            text-align: right;
+        }
+
+        .review-header {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .review-item {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .review-q-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 12px;
+        }
+
+        .review-ans-info {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .ans-pill {
+            padding: 8px 14px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .ans-pill.correct {
+            background: var(--correct-bg);
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .ans-pill.wrong {
+            background: var(--wrong-bg);
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        @media (max-width: 640px) {
+            body { padding: 10px; }
+            .screen { padding: 20px 15px; }
+            .app-title { font-size: 1.4rem; }
+            .quiz-actions { flex-direction: column-reverse; }
+            .btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <header class="app-header">
+            <span class="badge-tag"><i class="fa-solid fa-graduation-cap"></i> الدورة التدريبية لإعداد الأبحاث الإجرائية</span>
+            <h1 class="app-title">اختبار مهارات البحث الإجرائي</h1>
+            <p class="app-subtitle">اختبار تقويمي لقياس المعارف والمهارات الأساسية في البحث الإجرائي للمعلمين</p>
+            <div class="author-info">
+                <i class="fa-solid fa-user-check"></i>
+                <span>إعداد: <strong>د. خالد مطهر العدواني</strong></span>
+            </div>
+        </header>
+
+        <!-- 1. Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="welcome-card">
+                <div class="welcome-icon">
+                    <i class="fa-solid fa-file-signature"></i>
+                </div>
+                <h2>أهلاً بك عزيزي المشارك / المشاركة</h2>
+                <div class="instructions">
+                    <ul>
+                        <li><i class="fa-solid fa-check-circle" style="color: var(--primary-color);"></i> يتكون هذا الاختبار من <strong>(20) فقرة</strong> من نوع الاختيار من متعدد.</li>
+                        <li><i class="fa-solid fa-check-circle" style="color: var(--primary-color);"></i> يهدف الاختبار إلى قياس الجانب المعرفي والمهاري في البحث الإجرائي.</li>
+                        <li><i class="fa-solid fa-check-circle" style="color: var(--primary-color);"></i> يمكنك التنقل بين الأسئلة والتدقيق قبل تسليم الإجابات النهائية.</li>
+                        <li><i class="fa-solid fa-check-circle" style="color: var(--primary-color);"></i> ستحصل على نتيجة فورية وتقرير مفصل فور الانتهاء.</li>
+                    </ul>
+                </div>
+                <div class="input-group">
+                    <label for="user-name"><i class="fa-regular fa-id-card"></i> اسم المعلم / الباحث (اختياري):</label>
+                    <input type="text" id="user-name" placeholder="أدخل اسمك الكريم هنا للتسجيل في التقرير">
+                </div>
+                <button class="btn btn-primary" style="width: 100%; justify-content: center; padding: 15px;" onclick="startQuiz()">
+                    <i class="fa-solid fa-play"></i> بدء الاختبار الآن
+                </button>
+            </div>
+        </div>
+
+        <!-- 2. Test Screen -->
+        <div id="quiz-screen" class="screen">
+            <div class="test-progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+
+            <div class="quiz-meta">
+                <span><i class="fa-regular fa-clock"></i> الفقرة <span id="current-q-num">1</span> من 20</span>
+                <span id="answered-count-badge">المجاب: 0 / 20</span>
+            </div>
+
+            <div class="question-palette" id="question-palette"></div>
+
+            <div id="question-box">
+                <h3 class="question-title" id="question-text">نص السؤال سيظهر هنا...</h3>
+                <div class="options-container" id="options-container"></div>
+            </div>
+
+            <div class="quiz-actions">
+                <button class="btn btn-secondary" id="prev-btn" onclick="prevQuestion()" disabled>
+                    <i class="fa-solid fa-arrow-right"></i> السابق
+                </button>
+                <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()">
+                    التالي <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <button class="btn btn-success" id="submit-btn" onclick="submitQuiz()" style="display: none;">
+                    <i class="fa-solid fa-paper-plane"></i> إنهاء وتسليم الاختبار
+                </button>
+            </div>
+        </div>
+
+        <!-- 3. Result Screen -->
+        <div id="result-screen" class="screen">
+            <div class="result-card">
+                <div class="score-badge">
+                    <span class="score-number" id="final-score">0</span>
+                    <span class="score-total">من 20</span>
+                </div>
+                <h2 class="result-title" id="result-title">ممتاز!</h2>
+                <p class="result-msg" id="result-msg">لقد أتممت الاختبار بنجاح.</p>
+                
+                <div class="quiz-actions" style="justify-content: center; margin-bottom: 20px;">
+                    <button class="btn btn-primary" onclick="restartQuiz()">
+                        <i class="fa-solid fa-rotate-right"></i> إعادة الاختبار
+                    </button>
+                    <button class="btn btn-secondary" onclick="window.print()">
+                        <i class="fa-solid fa-print"></i> طباعة التقرير
+                    </button>
+                </div>
+
+                <div class="review-section">
+                    <div class="review-header">
+                        <i class="fa-solid fa-list-check" style="color: var(--primary-color);"></i>
+                        <span>مراجعة الإجابات والحلول النموذجية</span>
+                    </div>
+                    <div id="review-container"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // رابط Google Apps Script الجديد الخاص بالحساب الآخر
+        const GOOGLE_SHEETS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbycuJFZ4WLTmpkpcrSxVfc82oRaIckmy1Aq4VPwnhaqgJ3vpbI-i9F-ztJqy_6zMSk/exec";
+
+        const quizData = [
+            {
+                id: 1,
+                question: "1. السبب الذي يجعل البحث الإجرائي من أبرز الاتجاهات للتطوير المهني للمعلمين لأنه:",
+                options: [
+                    "يستند إلى النظريات التربوية.",
+                    "يحسن من الممارسات التربوية.",
+                    "يعتمد على آراء خبراء التعليم.",
+                    "يستخدم في الدراسات الأكاديمية."
+                ],
+                correct: 1
+            },
+            {
+                id: 2,
+                question: "2. الاسم المرادف للبحث الإجرائي:",
+                options: [
+                    "بحث المعلمين.",
+                    "البحث النظري.",
+                    "بحث الفعل.",
+                    "البحث الشامل."
+                ],
+                correct: 2
+            },
+            {
+                id: 3,
+                question: "3. يعتمد البحث الإجرائي على مشكلة تواجه:",
+                options: [
+                    "المسؤولين التربويين خارج المدرسة.",
+                    "المعلم في ميدان التدريس.",
+                    "أولياء الأمور والمستفيدين.",
+                    "الإداريين في وزارة التربية."
+                ],
+                correct: 1
+            },
+            {
+                id: 4,
+                question: "4. إحدى خصائص البحث الإجرائي التي تميزه عن البحوث الأكاديمية:",
+                options: [
+                    "يهدف إلى تطوير النظريات العامة.",
+                    "يحل مشكلات خاصة دون تعميم النتائج.",
+                    "يستخدم عينات بحثية كبيرة ومتنوعة.",
+                    "يعتمد على أدوات معقدة لجمع البيانات."
+                ],
+                correct: 1
+            },
+            {
+                id: 5,
+                question: "5. يتميز البحث الإجرائي بكونه:",
+                options: [
+                    "بحث نظري بعيد عن الواقع.",
+                    "غير مباشر في ارتباطه بالممارسات التعليمية.",
+                    "يعتمد على منهجية علمية مرنة.",
+                    "يرتكز على بيانات إحصائية معقدة."
+                ],
+                correct: 2
+            },
+            {
+                id: 6,
+                question: "6. من الافتراضات الأساسية للبحث الإجرائي أن:",
+                options: [
+                    "أفضل من يتصدى لحل المشكلة هو الفرد الذي يعيشها ويتأثر بها.",
+                    "المشكلات تكون مفهومة بشكل كامل دون الحاجة للتفكير بها.",
+                    "البحث يختص فقط بالمشكلات البسيطة دون المتعمقة.",
+                    "المشكلات في مجال العمل لا تتطلب حلولاً مستدامة."
+                ],
+                correct: 0
+            },
+            {
+                id: 7,
+                question: "7. يميز مشكلة البحث الإجرائي عن مشكلة البحث التقليدي أنها:",
+                options: [
+                    "تحتوي على إجابات محددة.",
+                    "تبدأ بوصف عام للمشكلة.",
+                    "تركز على حلول شاملة.",
+                    "تتطلب جمع بيانات من مصادر خارجية."
+                ],
+                correct: 1
+            },
+            {
+                id: 8,
+                question: "8. أهم ما يميز خطة البحث الإجرائي:",
+                options: [
+                    "عدم التقيد بزمن محدد.",
+                    "القابلية للتعديل أثناء سير البحث.",
+                    "زمن تنفيذها طويل نسبياً.",
+                    "غير قابلة للتعديل أثناء سير البحث."
+                ],
+                correct: 1
+            },
+            {
+                id: 9,
+                question: "9. أي من الأدوات التالية تساعد المعلم الباحث في تأمل ممارساته:",
+                options: [
+                    "استخدام البرامج الإلكترونية للمدرسة.",
+                    "استشارة الإداريين بشكل دوري.",
+                    "التحليل المالي لأداء المدرسة.",
+                    "الرجوع إلى سجلات ووثائق الطلاب."
+                ],
+                correct: 3
+            },
+            {
+                id: 10,
+                question: "10. أي من الآتي يعد سؤالاً مناسباً للبحث الإجرائي:",
+                options: [
+                    "ما العلاقة بين مستوى دخل الأسرة وتحصيل الطلاب ؟",
+                    "ما تأثير الحالة الصحية على التحصيل الدراسي ؟",
+                    "كيف يمكن للمعلم تحسين مشاركة الطلاب في الصف ؟",
+                    "ما العلاقة بين العمر والتحصيل الأكاديمي ؟"
+                ],
+                correct: 2
+            },
+            {
+                id: 11,
+                question: "11. أي من البيانات التالية تعتبر بيانات كمية في البحث الإجرائي:",
+                options: [
+                    "مقابلات مع الطلاب حول مشاعرهم.",
+                    "درجات الاختبارات ونتائج الاستبيانات المغلقة.",
+                    "ملاحظات حول سلوك الطلاب.",
+                    "تحليل تقارير المعلمين حول أساليب التدريس."
+                ],
+                correct: 1
+            },
+            {
+                id: 12,
+                question: "12. فائدة البيانات النوعية في البحث الإجرائي أنها:",
+                options: [
+                    "توفر نتائج إحصائية دقيقة وسليمة.",
+                    "تساعد في فهم المعاني والتجارب الشخصية.",
+                    "تساهم في تحسين نتائج الطلاب في الاختبارات.",
+                    "تقدم نتائج عددية لقياس الأداء الحقيقي للمعلم."
+                ],
+                correct: 1
+            },
+            {
+                id: 13,
+                question: "13. يعد البحث الإجرائي أحد أشكال البحوث:",
+                options: [
+                    "الأساسية.",
+                    "التجريبية.",
+                    "التقويمية.",
+                    "التطبيقية."
+                ],
+                correct: 3
+            },
+            {
+                id: 14,
+                question: "14. أكثر أنماط التفكير ارتباطاً بالبحث الإجرائي، التفكير:",
+                options: [
+                    "المنطقي.",
+                    "الإبداعي.",
+                    "التأملي.",
+                    "الاستنباطي."
+                ],
+                correct: 2
+            },
+            {
+                id: 15,
+                question: "15. يتم تنفيذ البحث الإجرائي في صورة نظام:",
+                options: [
+                    "خطي أو هرمي.",
+                    "هرمي أو دائري.",
+                    "دائري أو حلزوني.",
+                    "حلزوني أو خطي."
+                ],
+                correct: 2
+            },
+            {
+                id: 16,
+                question: "16. ينبغي على الباحث الإجرائي استخدام أكثر من أداة في ذات الموقف وذلك:",
+                options: [
+                    "لزيادة الثقة في النتائج التي سيتوصل إليها.",
+                    "لإثبات صحة الفرضية التي وضعها.",
+                    "تمشياً مع التطورات الحديثة في البحث.",
+                    "لإشعار الآخرين بقوة البحث الحالي."
+                ],
+                correct: 0
+            },
+            {
+                id: 17,
+                question: "17. للكشف عن المهارات المخبرية لدى الطلاب، فإن أداة البحث المناسبة لجمع البيانات في هذا البحث هي:",
+                options: [
+                    "الاستبانة.",
+                    "المقابلة.",
+                    "بطاقة الملاحظة.",
+                    "اختبار قدرات."
+                ],
+                correct: 2
+            },
+            {
+                id: 18,
+                question: "18. يمكن تجنب التحيز عند تفسير البيانات في البحث الإجرائي من خلال:",
+                options: [
+                    "التوقف عند مرحلة تحليل البيانات.",
+                    "الاكتفاء بمصدر واحد من البيانات.",
+                    "اللجوء لأخصائي إحصاء متخصص.",
+                    "إشراك معلم آخر في عملية التفسير."
+                ],
+                correct: 3
+            },
+            {
+                id: 19,
+                question: "19. عند تطبيق نتائج البحث الإجرائي ينبغي التركيز على:",
+                options: [
+                    "الدلالات النظرية.",
+                    "اكتساب معرفة جديدة.",
+                    "إمكانية تطبيقها في مواقف أخرى.",
+                    "إحداث تغيير مناسب."
+                ],
+                correct: 3
+            },
+            {
+                id: 20,
+                question: "20. يركز الباحث الإجرائي عند تحليله للبيانات على:",
+                options: [
+                    "الدلالة الإحصائية.",
+                    "تعميم نتائج البحث.",
+                    "الدلالة العملية.",
+                    "الأساليب النوعية."
+                ],
+                correct: 2
+            }
+        ];
+
+        const optionPrefixes = ["أ", "ب", "ج", "د"];
+        let currentQuestion = 0;
+        let userAnswers = new Array(quizData.length).fill(null);
+        let userName = "";
+
+        function startQuiz() {
+            const nameInput = document.getElementById('user-name').value.trim();
+            userName = nameInput ? nameInput : "المعلم الباحث";
+
+            document.getElementById('start-screen').classList.remove('active');
+            document.getElementById('quiz-screen').classList.add('active');
+
+            buildPalette();
+            loadQuestion(0);
+        }
+
+        function buildPalette() {
+            const palette = document.getElementById('question-palette');
+            palette.innerHTML = '';
+            quizData.forEach((_, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `palette-btn ${idx === 0 ? 'active' : ''}`;
+                btn.textContent = idx + 1;
+                btn.onclick = () => jumpToQuestion(idx);
+                palette.appendChild(btn);
+            });
+        }
+
+        function updatePalette() {
+            const btns = document.querySelectorAll('.palette-btn');
+            btns.forEach((btn, idx) => {
+                btn.className = 'palette-btn';
+                if (idx === currentQuestion) btn.classList.add('active');
+                if (userAnswers[idx] !== null) btn.classList.add('answered');
+            });
+
+            const answeredCount = userAnswers.filter(a => a !== null).length;
+            document.getElementById('answered-count-badge').textContent = `المجاب: ${answeredCount} / ${quizData.length}`;
+        }
+
+        function loadQuestion(index) {
+            currentQuestion = index;
+            const data = quizData[index];
+
+            document.getElementById('current-q-num').textContent = index + 1;
+            document.getElementById('question-text').textContent = data.question;
+
+            const progress = ((index + 1) / quizData.length) * 100;
+            document.getElementById('progress-fill').style.width = `${progress}%`;
+
+            const optionsBox = document.getElementById('options-container');
+            optionsBox.innerHTML = '';
+
+            data.options.forEach((optText, optIdx) => {
+                const isSelected = userAnswers[index] === optIdx;
+                const card = document.createElement('div');
+                card.className = `option-card ${isSelected ? 'selected' : ''}`;
+                card.onclick = () => selectOption(optIdx);
+
+                card.innerHTML = `
+                    <div class="option-prefix">${optionPrefixes[optIdx]}</div>
+                    <div class="option-text">${optText}</div>
+                `;
+                optionsBox.appendChild(card);
+            });
+
+            document.getElementById('prev-btn').disabled = index === 0;
+            if (index === quizData.length - 1) {
+                document.getElementById('next-btn').style.display = 'none';
+                document.getElementById('submit-btn').style.display = 'inline-flex';
+            } else {
+                document.getElementById('next-btn').style.display = 'inline-flex';
+                document.getElementById('submit-btn').style.display = 'none';
+            }
+
+            updatePalette();
+        }
+
+        function selectOption(optIndex) {
+            userAnswers[currentQuestion] = optIndex;
+            loadQuestion(currentQuestion);
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < quizData.length - 1) {
+                loadQuestion(currentQuestion + 1);
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                loadQuestion(currentQuestion - 1);
+            }
+        }
+
+        function jumpToQuestion(index) {
+            loadQuestion(index);
+        }
+
+        function submitQuiz() {
+            const unanswered = userAnswers.filter(a => a === null).length;
+            if (unanswered > 0) {
+                if (!confirm(`لديك ${unanswered} سؤال لم تقم بالإجابة عنه بعد. هل أنت متأكد من التسليم النهائي؟`)) {
+                    return;
+                }
+            }
+
+            calculateResult();
+        }
+
+        function sendResultsToGoogleSheets(score, percentage) {
+            if (!GOOGLE_SHEETS_SCRIPT_URL) return;
+
+            const detailedAnswers = quizData.map((q, idx) => {
+                const userAnsIndex = userAnswers[idx];
+                if (userAnsIndex !== null) {
+                    return `(${optionPrefixes[userAnsIndex]}) ${q.options[userAnsIndex]}`;
+                } else {
+                    return "لم يتم الإجابة";
+                }
+            });
+
+            const payload = {
+                userName: userName,
+                score: `${score} / ${quizData.length}`,
+                percentage: `${percentage}%`,
+                answers: detailedAnswers
+            };
+
+            fetch(GOOGLE_SHEETS_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(payload)
+            });
+        }
+
+        function calculateResult() {
+            let score = 0;
+            quizData.forEach((q, idx) => {
+                if (userAnswers[idx] === q.correct) {
+                    score++;
+                }
+            });
+
+            const percentage = Math.round((score / quizData.length) * 100);
+
+            sendResultsToGoogleSheets(score, percentage);
+
+            document.getElementById('quiz-screen').classList.remove('active');
+            document.getElementById('result-screen').classList.add('active');
+
+            document.getElementById('final-score').textContent = score;
+
+            let title = "";
+            let msg = "";
+
+            if (percentage >= 90) {
+                title = `مبدع جداً، ${userName}! 🌟`;
+                msg = "لديك استيعاب متعمق وممتاز لكافة مفاهيم ومهارات البحث الإجرائي.";
+            } else if (percentage >= 75) {
+                title = `أحسنت عملًا، ${userName}! 👍`;
+                msg = "مستواك جيد جداً في مهارات البحث الإجرائي وتستطيع تطبيقها بكفاءة في الميدان.";
+            } else if (percentage >= 50) {
+                title = `نتيجة طيبة، ${userName}! 👌`;
+                msg = "لديك معرفة أساسية جيدة بالبحث الإجرائي، وننصح بمراجعة المفاهيم لتعزيز الجانب التطبيقي.";
+            } else {
+                title = `فرصة سعيدة، ${userName}! 📚`;
+                msg = "نقترح عليك إعادة مراجعة المادة التدريبية للبحث الإجرائي وإعادة الاختبار لتعزيز المهارات.";
+            }
+
+            document.getElementById('result-title').textContent = title;
+            document.getElementById('result-msg').textContent = msg;
+
+            renderAnswersReview();
+        }
+
+        function renderAnswersReview() {
+            const container = document.getElementById('review-container');
+            container.innerHTML = '';
+
+            quizData.forEach((q, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns === q.correct;
+
+                const item = document.createElement('div');
+                item.className = 'review-item';
+
+                let userAnsText = userAns !== null ? `(${optionPrefixes[userAns]}) ${q.options[userAns]}` : "لم يتم الإجابة";
+                let correctAnsText = `(${optionPrefixes[q.correct]}) ${q.options[q.correct]}`;
+
+                item.innerHTML = `
+                    <div class="review-q-title">${q.question}</div>
+                    <div class="review-ans-info">
+                        <div class="ans-pill ${isCorrect ? 'correct' : 'wrong'}">
+                            <i class="fa-solid ${isCorrect ? 'fa-circle-check' : 'fa-circle-xmark'}"></i>
+                            <span>إجابتك: ${userAnsText}</span>
+                        </div>
+                        ${!isCorrect ? `
+                            <div class="ans-pill correct">
+                                <i class="fa-solid fa-lightbulb"></i>
+                                <span>الإجابة الصحيحة: ${correctAnsText}</span>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function restartQuiz() {
+            userAnswers = new Array(quizData.length).fill(null);
+            document.getElementById('result-screen').classList.remove('active');
+            document.getElementById('start-screen').classList.add('active');
+        }
+    </script>
+</body>
+</html>
